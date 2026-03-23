@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Future & Health Institute | AI Strategy for Healthcare Leaders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#050e1c;--navy2:#071529;--navy3:#0c2038;
+  --teal:#0b8fa3;--teal-bright:#18c8e0;--teal-pale:#e4f7fb;
+  --gold:#d4922b;--gold-light:#f0b23c;--gold-pale:#fdf4e3;
+  --crimson:#c0392b;--white:#ffffff;--off-white:#f7fafc;
+  --ink:#071626;--ink2:#1a3a50;--ink3:#2e5f78;--muted:#64899b;
+  --border:rgba(24,200,224,0.18);--border-gold:rgba(212,146,43,0.25);
+  --shadow:0 8px 40px rgba(5,14,28,0.18);--shadow-lg:0 20px 80px rgba(5,14,28,0.28);
+  --glow-teal:0 0 40px rgba(24,200,224,0.15);--glow-gold:0 0 30px rgba(212,146,43,0.2);
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --font-sans:'Space Grotesk',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--white);color:var(--ink);overflow-x:hidden;line-height:1.65}
+h1,h2,h3{font-family:var(--font-serif);line-height:1.1;letter-spacing:-0.01em}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+section{position:relative;overflow:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 6%}
+.eyebrow{font-family:var(--font-sans);font-size:10.5px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.eyebrow-line{width:36px;height:1px;background:currentColor;opacity:.5;flex-shrink:0}
+.ey-gold{color:var(--gold-light)}.ey-teal{color:var(--teal-bright)}.ey-white{color:rgba(255,255,255,.6)}.ey-ink{color:var(--teal)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ALERT STRIP */
+.alert-strip{background:var(--crimson);color:#fff;padding:10px 0;overflow:hidden;font-size:12.5px;font-weight:600;letter-spacing:.4px;position:relative;z-index:201}
+.ticker-wrap{overflow:hidden}
+.ticker{display:flex;white-space:nowrap;animation:tick 32s linear infinite;width:max-content}
+.ticker span{padding:0 40px;flex-shrink:0}
+.ticker .sep{color:rgba(255,255,255,.3);padding:0}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:fixed;top:36px;left:0;right:0;z-index:100;transition:all .4s}
+nav.scrolled{top:0;background:rgba(5,14,28,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-logo{font-family:var(--font-serif);font-size:21px;font-weight:700;color:#fff;line-height:1}
+.nav-logo small{display:block;font-family:var(--font-sans);font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal-bright)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)!important;font-weight:700!important;padding:10px 22px;border-radius:4px;font-size:13px!important;letter-spacing:.5px;transition:box-shadow .3s!important}
+.nav-cta:hover{box-shadow:var(--glow-gold)!important}
+@media(max-width:768px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding-top:72px}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 80% 50%,rgba(11,143,163,.14) 0%,transparent 70%),
+  radial-gradient(ellipse 40% 40% at 10% 80%,rgba(212,146,43,.08) 0%,transparent 60%),
+  linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);z-index:0}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(24,200,224,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(24,200,224,.04) 1px,transparent 1px);
+  background-size:72px 72px}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:60px 6% 80px;display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:center;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);padding:7px 16px;border-radius:100px;margin-bottom:28px}
+.hero-tag-dot{width:7px;height:7px;background:var(--gold-light);border-radius:50%;animation:pulsedot 2s infinite}
+@keyframes pulsedot{0%,100%{box-shadow:0 0 0 0 rgba(240,178,60,.6)}50%{box-shadow:0 0 0 6px rgba(240,178,60,0)}}
+.hero-tag span{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,4.5vw,64px);color:#fff;font-weight:700;margin-bottom:24px;line-height:1.05}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero h1 .hl{color:var(--teal-bright)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:36px;max-width:540px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:700;font-size:14.5px;padding:15px 30px;border-radius:5px;border:none;cursor:pointer;letter-spacing:.5px;transition:box-shadow .3s,transform .2s;display:inline-block}
+.btn-gold:hover{box-shadow:var(--glow-gold);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.28);font-size:14.5px;font-weight:500;padding:15px 28px;border-radius:5px;cursor:pointer;transition:border-color .3s,background .3s;display:inline-block}
+.btn-ghost:hover{border-color:var(--teal-bright);background:rgba(24,200,224,.07)}
+.hero-proof{display:flex;gap:24px;flex-wrap:wrap}
+.proof-item{display:flex;flex-direction:column;gap:3px}
+.proof-item strong{font-family:var(--font-serif);font-size:26px;color:#fff;font-weight:700}
+.proof-item span{font-size:10.5px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px}
+.proof-div{width:1px;background:rgba(255,255,255,.1);align-self:stretch}
+
+/* HERO CARD */
+.hero-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center}
+.hero-photo-ring{width:196px;height:196px;border-radius:50%;overflow:hidden;margin:0 auto 18px;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(212,146,43,.1);position:relative}
+.hero-photo-ring img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-init{width:100%;height:100%;background:linear-gradient(135deg,var(--teal),var(--navy3));display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:60px;color:rgba(255,255,255,.5);position:absolute;inset:0}
+.hero-card-name{font-family:var(--font-serif);font-size:22px;font-weight:700;color:#fff;margin-bottom:4px}
+.hero-card-title{font-size:11.5px;color:var(--gold-light);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}
+.chip{background:rgba(24,200,224,.1);border:1px solid rgba(24,200,224,.2);color:var(--teal-bright);font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:.4px}
+.chip-g{background:rgba(212,146,43,.12);border-color:rgba(212,146,43,.25);color:var(--gold-light)}
+.hero-card-quote{font-family:var(--font-serif);font-size:14.5px;font-style:italic;color:rgba(255,255,255,.55);line-height:1.65;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;z-index:2;line-height:0}
+@media(max-width:900px){.hero-content{grid-template-columns:1fr}.hero-card{display:none}}
+
+/* THE DIVIDE */
+.divide{background:linear-gradient(135deg,var(--navy2) 0%,#0a1e32 100%);padding:100px 0}
+.divide h2{font-size:clamp(30px,4vw,52px);color:#fff;text-align:center;margin-bottom:12px}
+.divide h2 em{font-style:italic;color:var(--gold-light)}
+.divide-sub{text-align:center;color:rgba(255,255,255,.5);font-size:17px;max-width:620px;margin:0 auto 60px;line-height:1.7}
+.divide-cols{display:grid;grid-template-columns:1fr 50px 1fr;align-items:start}
+.divide-side{padding:0 16px}
+.side-label{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:7px 15px;border-radius:4px;margin-bottom:28px;display:inline-block}
+.side-lag .side-label{background:rgba(192,57,43,.15);color:#e74c3c;border:1px solid rgba(192,57,43,.3)}
+.side-lead .side-label{background:rgba(24,200,224,.1);color:var(--teal-bright);border:1px solid var(--border)}
+.ditem{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px;padding:16px;border-radius:8px}
+.side-lag .ditem{background:rgba(192,57,43,.05);border:1px solid rgba(192,57,43,.12)}
+.side-lead .ditem{background:rgba(24,200,224,.04);border:1px solid rgba(24,200,224,.1)}
+.dicon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.side-lag .dicon{background:rgba(192,57,43,.15)}
+.side-lead .dicon{background:rgba(24,200,224,.12)}
+.dtext strong{display:block;font-size:13.5px;font-weight:600;color:#fff;margin-bottom:2px}
+.dtext span{font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.55}
+.divide-mid{display:flex;align-items:center;justify-content:center;padding-top:56px}
+.divide-mid-inner{text-align:center;color:rgba(255,255,255,.25);font-size:26px;line-height:1.8}
+.divide-cta-bar{background:rgba(212,146,43,.08);border:1px solid rgba(212,146,43,.2);border-radius:12px;padding:30px 38px;margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.divide-cta-bar p{font-family:var(--font-serif);font-size:19px;color:#fff;max-width:540px;line-height:1.55}
+.divide-cta-bar p em{font-style:italic;color:var(--gold-light)}
+@media(max-width:768px){.divide-cols{grid-template-columns:1fr}.divide-mid{display:none}}
+
+/* URGENCY */
+.urgency{background:linear-gradient(135deg,var(--teal) 0%,#085f70 100%);padding:72px 0}
+.urgency-in{max-width:1200px;margin:0 auto;padding:0 6%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.urgency h2{font-size:clamp(26px,3.5vw,44px);color:#fff;margin-bottom:14px}
+.urgency h2 em{font-style:italic;color:var(--gold-light)}
+.urgency p{color:rgba(255,255,255,.72);font-size:16px;line-height:1.75;margin-bottom:26px}
+.seats-row{display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);padding:15px 20px;border-radius:8px;margin-bottom:24px}
+.seats-track{flex:1;height:9px;background:rgba(255,255,255,.15);border-radius:100px;overflow:hidden}
+.seats-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:100px;width:76%}
+.seats-txt{font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap}
+.countdown-box{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:28px;text-align:center}
+.cd-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px}
+.cd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd-tile{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:15px 8px}
+.cd-tile strong{display:block;font-family:var(--font-serif);font-size:36px;color:#fff;font-weight:700;line-height:1}
+.cd-tile span{display:block;font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px}
+.cd-note{font-size:12px;color:rgba(255,255,255,.45);margin-top:13px}
+@media(max-width:768px){.urgency-in{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{background:var(--white);padding:110px 0}
+.about-in{max-width:1200px;margin:0 auto;padding:0 6%;display:grid;grid-template-columns:460px 1fr;gap:72px;align-items:start}
+.about-photo-col{position:sticky;top:100px}
+.about-frame{position:relative}
+.about-frame::before{content:'';position:absolute;top:18px;left:18px;right:-18px;bottom:-18px;border:1.5px solid var(--border-gold);border-radius:12px;z-index:0}
+.about-img{width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;z-index:1;background:linear-gradient(135deg,#0d3a4f,#0b8fa3)}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.cred-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.cred{background:var(--teal-pale);color:var(--teal);font-size:11px;font-weight:600;padding:4px 11px;border-radius:100px}
+.cred.g{background:var(--gold-pale);color:#8a5c0f}
+.about-text h2{font-size:clamp(28px,3vw,44px);color:var(--ink);margin-bottom:10px}
+.about-text h2 span{color:var(--teal)}
+.about-tagline{font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--teal);margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(11,143,163,.12)}
+.about-text p{font-size:15.5px;color:var(--ink2);line-height:1.8;margin-bottom:17px}
+.about-text p strong{color:var(--ink)}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:26px}
+.awd{display:flex;align-items:flex-start;gap:11px;padding:13px;background:var(--off-white);border-radius:8px;border:1px solid rgba(11,143,163,.08)}
+.awd-ico{width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--teal-bright));border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#fff}
+.awd-txt strong{display:block;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.awd-txt span{font-size:11px;color:var(--muted)}
+.about-quote{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:12px;padding:26px 30px;margin-top:26px;position:relative}
+.about-quote::before{content:'\201C';font-family:var(--font-serif);font-size:80px;color:rgba(24,200,224,.12);position:absolute;top:-12px;left:18px;line-height:1}
+.about-quote p{font-family:var(--font-serif);font-size:18px;font-style:italic;color:#fff;line-height:1.7;position:relative;z-index:1}
+.about-quote cite{display:block;font-family:var(--font-sans);font-size:11px;font-style:normal;color:var(--teal-bright);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:13px;position:relative;z-index:1}
+@media(max-width:900px){.about-in{grid-template-columns:1fr}.about-photo-col{position:static}}
+
+/* STATS */
+.stats{background:var(--navy);padding:68px 0;border-top:1px solid rgba(24,200,224,.08);border-bottom:1px solid rgba(24,200,224,.08)}
+.stats-in{max-width:1200px;margin:0 auto;padding:0 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.sitem{text-align:center;padding:0 18px;position:relative}
+.sitem+.sitem::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.07)}
+.snum{font-family:var(--font-serif);font-size:clamp(32px,3.5vw,50px);font-weight:700;color:#fff;line-height:1;margin-bottom:7px}
+.snum .u{font-size:.6em;color:var(--gold-light)}
+.slbl{font-size:11.5px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.5px;line-height:1.4}
+@media(max-width:768px){.stats-in{grid-template-columns:repeat(2,1fr);gap:28px}.sitem+.sitem::before{display:none}}
+
+/* PROGRAMS */
+.programs{background:var(--off-white);padding:110px 0}
+.programs-in{max-width:1200px;margin:0 auto;padding:0 6%}
+.sec-hdr{text-align:center;margin-bottom:60px}
+.sec-hdr h2{font-size:clamp(28px,3.5vw,48px);color:var(--ink);margin-bottom:12px}
+.sec-hdr h2 em{font-style:italic;color:var(--teal)}
+.sec-hdr p{font-size:17px;color:var(--ink3);max-width:560px;margin:0 auto;line-height:1.7}
+.prog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.prog{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid rgba(11,143,163,.1);box-shadow:0 4px 24px rgba(5,14,28,.06);transition:box-shadow .3s,transform .3s}
+.prog:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.prog-hdr{padding:26px 26px 18px;position:relative}
+.prog.p1 .prog-hdr{background:linear-gradient(135deg,#054d5c,var(--teal))}
+.prog.p2 .prog-hdr{background:linear-gradient(135deg,var(--navy),var(--navy3))}
+.prog.p3 .prog-hdr{background:linear-gradient(135deg,#2d1a0a,#7a4010)}
+.prog.p4 .prog-hdr{background:linear-gradient(135deg,#0a1a2e,#1a3a6e)}
+.prog-num{font-family:var(--font-serif);font-size:72px;font-weight:700;color:rgba(255,255,255,.05);position:absolute;top:-10px;right:16px;line-height:1;pointer-events:none}
+.prog-ico{width:42px;height:42px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px}
+.prog-hdr h3{font-size:21px;color:#fff;margin-bottom:5px}
+.prog-hdr p{font-size:13px;color:rgba(255,255,255,.58);line-height:1.6}
+.prog-tags{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.ptag{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:100px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12)}
+.prog-body{padding:22px 26px 26px}
+.prog-list{list-style:none;margin-bottom:18px}
+.prog-list li{font-size:13.5px;color:var(--ink2);padding:8px 0;border-bottom:1px solid rgba(11,143,163,.07);display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.prog-list li::before{content:'→';color:var(--teal);flex-shrink:0;font-weight:600;margin-top:1px}
+.prog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prog-price{font-family:var(--font-serif);font-size:12.5px;color:var(--muted)}
+.prog-price strong{font-size:19px;color:var(--ink)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-bright));color:#fff;font-weight:600;font-size:13px;padding:9px 19px;border-radius:5px;transition:box-shadow .3s,transform .2s;display:inline-block;cursor:pointer;border:none}
+.btn-teal:hover{box-shadow:var(--glow-teal);transform:translateY(-2px)}
+@media(max-width:768px){.prog-grid{grid-template-columns:1fr}}
+
+/* FOMO BAND */
+.fomo-band{background:linear-gradient(90deg,var(--teal) 0%,#085f70 50%,var(--teal) 100%);overflow:hidden;padding:0}
+.fomo-ticker{display:flex;white-space:nowrap;animation:tick 36s linear infinite;width:max-content}
+.fomo-item{display:flex;align-items:center;padding:18px 36px;border-right:1px solid rgba(255,255,255,.12);flex-shrink:0;gap:12px}
+.fomo-num{font-family:var(--font-serif);font-size:26px;font-weight:700;color:#fff}
+.fomo-txt{font-size:12.5px;color:rgba(255,255,255,.78);max-width:170px;line-height:1.4}
+
+/* CURRICULUM */
+.curriculum{background:var(--white);padding:110px 0}
+.curric-in{max-width:1200px;margin:0 auto;padding:0 6%;display:grid;grid-template-columns:1fr 460px;gap:80px;align-items:start}
+.curric-in h2{font-size:clamp(26px,3.2vw,44px);color:var(--ink);margin-bottom:16px}
+.curric-in h2 em{color:var(--teal);font-style:italic}
+.curric-intro{font-size:15.5px;color:var(--ink2);line-height:1.8;margin-bottom:30px}
+.module{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid rgba(11,143,163,.1)}
+.module:last-child{border-bottom:none}
+.mod-num{width:38px;height:38px;background:linear-gradient(135deg,var(--teal),var(--teal-bright));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:#fff;flex-shrink:0}
+.mod-content h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mod-content p{font-size:13px;color:var(--ink3);line-height:1.6}
+.summit-card{background:linear-gradient(145deg,var(--navy),var(--navy3));border-radius:14px;padding:30px;border:1px solid var(--border);position:relative;overflow:hidden}
+.summit-card::before{content:'SUMMIT';font-family:var(--font-serif);font-size:90px;font-weight:700;color:rgba(255,255,255,.03);position:absolute;top:-10px;right:-5px;line-height:1}
+.summit-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(212,146,43,.15);border:1px solid rgba(212,146,43,.3);border-radius:100px;padding:5px 13px;font-size:10.5px;font-weight:700;color:var(--gold-light);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.summit-card h3{font-size:24px;color:#fff;margin-bottom:10px}
+.summit-card p{color:rgba(255,255,255,.58);font-size:14px;line-height:1.7;margin-bottom:18px}
+.summit-list{list-style:none}
+.summit-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.62)}
+.summit-list li::before{content:'◆';color:var(--gold-light);font-size:7.5px;flex-shrink:0;margin-top:5px}
+.summit-list li:last-child{border-bottom:none}
+@media(max-width:900px){.curric-in{grid-template-columns:1fr}}
+
+/* WHO */
+.who{background:linear-gradient(180deg,var(--navy) 0%,#071e30 100%);padding:110px 0}
+.who-in{max-width:1200px;margin:0 auto;padding:0 6%}
+.who h2{font-size:clamp(28px,3.5vw,48px);color:#fff;text-align:center;margin-bottom:12px}
+.who h2 em{font-style:italic;color:var(--teal-bright)}
+.who-sub{text-align:center;color:rgba(255,255,255,.5);font-size:17px;max-width:540px;margin:0 auto 52px}
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+.persona{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:26px;transition:border-color .3s,background .3s}
+.persona:hover{border-color:var(--border);background:rgba(24,200,224,.05)}
+.persona-role{font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal-bright);margin-bottom:7px}
+.persona-title{font-family:var(--font-serif);font-size:19px;color:#fff;margin-bottom:10px}
+.persona-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.65}
+.persona-pain{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:var(--gold-light);font-style:italic}
+.who-not{background:rgba(192,57,43,.07);border:1px solid rgba(192,57,43,.15);border-radius:12px;padding:26px 34px;text-align:center}
+.who-not h4{color:#fff;font-size:15px;margin-bottom:7px}
+.who-not p{color:rgba(255,255,255,.45);font-size:13.5px;max-width:580px;margin:0 auto}
+@media(max-width:768px){.persona-grid{grid-template-columns:1fr}}
+
+/* ADVISORS */
+.advisors{background:var(--off-white);padding:110px 0}
+.advisors-in{max-width:1200px;margin:0 auto;padding:0 6%}
+.advisor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.adv{background:var(--white);border-radius:12px;padding:22px 18px;border:1px solid rgba(11,143,163,.1);text-align:center;transition:box-shadow .3s,transform .3s}
+.adv:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.adv-av{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy3));margin:0 auto 13px;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:22px;color:rgba(255,255,255,.7);border:2px solid var(--border)}
+.adv-name{font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.adv-org{font-size:11px;color:var(--teal);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.adv-role{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){.advisor-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* TESTIMONIALS */
+.testis{background:linear-gradient(135deg,var(--navy2) 0%,#082030 100%);padding:110px 0}
+.testis-in{max-width:1200px;margin:0 auto;padding:0 6%}
+.testis h2{font-size:clamp(28px,3.5vw,48px);color:#fff;text-align:center;margin-bottom:10px}
+.testis h2 em{font-style:italic;color:var(--gold-light)}
+.testis-sub{text-align:center;color:rgba(255,255,255,.45);font-size:16px;margin-bottom:52px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:26px;transition:border-color .3s}
+.testi:hover{border-color:var(--border)}
+.testi-stars{color:var(--gold-light);font-size:13px;margin-bottom:13px;letter-spacing:2px}
+.testi-q{font-family:var(--font-serif);font-size:15.5px;font-style:italic;color:rgba(255,255,255,.8);line-height:1.72;margin-bottom:18px}
+.testi-auth{display:flex;align-items:center;gap:11px;padding-top:15px;border-top:1px solid rgba(255,255,255,.06)}
+.testi-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy3));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600;color:#fff}
+.testi-org{font-size:11px;color:rgba(255,255,255,.38)}
+@media(max-width:768px){.testi-grid{grid-template-columns:1fr}}
+
+/* PUBLICATIONS */
+.pubs{background:var(--white);padding:80px 0}
+.pubs-in{max-width:1200px;margin:0 auto;padding:0 6%}
+.pub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.pub{border:1px solid rgba(11,143,163,.12);border-radius:10px;padding:20px;transition:box-shadow .3s}
+.pub:hover{box-shadow:0 4px 20px rgba(11,143,163,.1)}
+.pub-src{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
+.pub-title{font-family:var(--font-serif);font-size:15.5px;color:var(--ink);margin-bottom:7px;line-height:1.45}
+.pub-meta{font-size:11.5px;color:var(--muted)}
+@media(max-width:768px){.pub-grid{grid-template-columns:1fr}}
+
+/* CTA */
+.final-cta{background:var(--navy);padding:110px 0}
+.cta-in{max-width:840px;margin:0 auto;padding:0 6%;text-align:center}
+.cta-in h2{font-size:clamp(32px,4.5vw,58px);color:#fff;margin-bottom:16px;line-height:1.1}
+.cta-in h2 em{font-style:italic;color:var(--gold-light)}
+.cta-in > p{font-size:17px;color:rgba(255,255,255,.58);line-height:1.78;margin-bottom:38px;max-width:580px;margin-left:auto;margin-right:auto}
+.cta-form{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:34px 38px;text-align:left}
+.cta-form h3{font-family:var(--font-serif);font-size:21px;color:#fff;margin-bottom:5px}
+.cta-form-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:12px 15px;color:#fff;font-family:var(--font-sans);font-size:14px;outline:none;transition:border-color .2s,background .2s;width:100%}
+.fg input::placeholder{color:rgba(255,255,255,.22)}
+.fg select option{background:var(--navy);color:#fff}
+.fg input:focus,.fg select:focus{border-color:var(--teal-bright);background:rgba(24,200,224,.07)}
+.cta-submit{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:700;font-size:15px;padding:16px;border-radius:6px;border:none;cursor:pointer;letter-spacing:.5px;margin-top:5px;transition:box-shadow .3s;font-family:var(--font-sans)}
+.cta-submit:hover{box-shadow:var(--glow-gold)}
+.cta-scarcity{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;font-size:12px;color:rgba(255,255,255,.35)}
+.sc-dot{width:6px;height:6px;background:#e74c3c;border-radius:50%;animation:pulsedot 1.5s infinite;flex-shrink:0}
+@media(max-width:600px){.frow{grid-template-columns:1fr}.cta-form{padding:22px 18px}}
+
+/* FOOTER */
+footer{background:#030912;padding:50px 0 26px;border-top:1px solid rgba(24,200,224,.07)}
+.foot-in{max-width:1200px;margin:0 auto;padding:0 6%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:36px}
+.foot-brand h3{font-family:var(--font-serif);font-size:19px;color:#fff;margin-bottom:5px}
+.foot-brand small{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light)}
+.foot-brand p{font-size:12.5px;color:rgba(255,255,255,.3);margin-top:13px;line-height:1.7;max-width:270px}
+.foot-col h4{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px}
+.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:9px;transition:color .2s}
+.foot-col a:hover{color:var(--teal-bright)}
+.foot-btm{max-width:1200px;margin:0 auto;padding:18px 6% 0;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-btm p,.foot-btm a{font-size:11.5px;color:rgba(255,255,255,.22)}
+.foot-btm a:hover{color:var(--teal-bright)}
+@media(max-width:768px){.foot-in{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- ALERT STRIP -->
+<div class="alert-strip">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>⚠&nbsp; 73% of health system boards have already asked their CEO for an AI strategy</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>Only 12% of healthcare executives feel confident they can lead AI transformation</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>AI-native health systems are cutting operating costs 30% faster than competitors</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>The first-mover advantage in healthcare AI is narrowing — the window to lead is closing</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>⚠&nbsp; 73% of health system boards have already asked their CEO for an AI strategy</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>Only 12% of healthcare executives feel confident they can lead AI transformation</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>AI-native health systems are cutting operating costs 30% faster than competitors</span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <span>The first-mover advantage in healthcare AI is narrowing — the window to lead is closing</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-in">
+    <a href="#home" class="nav-logo">Future &amp; Health<small>Institute for AI Strategy</small></a>
+    <div class="nav-links">
+      <a href="#about">Dr. Atreja</a>
+      <a href="#programs">Programs</a>
+      <a href="#curriculum">Bootcamp</a>
+      <a href="#advisors">Advisors</a>
+      <a href="#apply" class="nav-cta">Apply for Fall Cohort →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="reveal">
+      <div class="hero-tag"><span class="hero-tag-dot"></span><span>Fall 2026 Applications Now Open — 7 Seats Remain</span></div>
+      <h1>Healthcare Is Being<br/><em>Rewritten</em> by AI.<br/>Are You <span class="hl">Writing It</span> —<br/>or Being Erased?</h1>
+      <p class="hero-sub">The Future &amp; Health Institute is the only leadership program where healthcare's most consequential executives master AI strategy — and emerge as the architects of tomorrow's health systems.</p>
+      <div class="hero-actions">
+        <a href="#apply" class="btn-gold">Apply for Fall Cohort 2026</a>
+        <a href="#programs" class="btn-ghost">Explore Programs</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item"><strong>50<span style="color:var(--gold-light)">+</span></strong><span>Health Systems</span></div>
+        <div class="proof-div"></div>
+        <div class="proof-item"><strong>90<span style="color:var(--gold-light)">M</span></strong><span>Patients Impacted</span></div>
+        <div class="proof-div"></div>
+        <div class="proof-item"><strong>105<span style="color:var(--gold-light)">+</span></strong><span>Publications</span></div>
+        <div class="proof-div"></div>
+        <div class="proof-item"><strong>#1</strong><span>CDO, Becker's 2023</span></div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="hero-card">
+        <div class="hero-photo-ring">
+          <!-- Dr. Atreja's photo — embed via base64 or URL below. Upload photo as a file to embed permanently. -->
+          <img id="heroPhoto" src="" alt="Dr. Ashish Atreja" style="position:relative;z-index:1" onerror="this.style.display='none'"/>
+          <div class="photo-init" id="photoInit">AA</div>
+        </div>
+        <div class="hero-card-name">Dr. Ashish Atreja</div>
+        <div class="hero-card-title">MD · MPH · FACP · AGAF</div>
+        <div class="chip-row">
+          <span class="chip">Former CIO, UC Davis Health</span>
+          <span class="chip">Stanford Faculty</span>
+          <span class="chip-g chip">CEO, GenServe.AI</span>
+          <span class="chip">"The App Doctor"</span>
+        </div>
+        <p class="hero-card-quote">"Every healthcare leader I meet asks me the same question: How do I not get left behind by AI? This Institute exists to answer that — definitively."</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#071529"/></svg></div>
+</section>
+
+<!-- THE DIVIDE — FOMO -->
+<section class="divide" id="divide">
+  <div class="container">
+    <div class="eyebrow ey-gold reveal" style="justify-content:center"><div class="eyebrow-line"></div>The Healthcare AI Reckoning<div class="eyebrow-line"></div></div>
+    <h2 class="reveal">The <em>Great Divide</em> Is Already Here.</h2>
+    <p class="divide-sub reveal">Two kinds of health systems are emerging right now. The gap between them compounds every quarter. The time to choose which side you're on has already passed for some — but not yet for you.</p>
+    <div class="divide-cols reveal">
+      <div class="divide-side side-lag">
+        <div class="side-label">⚠ AI Laggards — Falling Behind</div>
+        <div class="ditem"><div class="dicon">😰</div><div class="dtext"><strong>Overwhelmed by vendor noise</strong><span>Hundreds of AI tools, no strategy, no framework — and a board that's losing patience</span></div></div>
+        <div class="ditem"><div class="dicon">📉</div><div class="dtext"><strong>Margins compressing fast</strong><span>Labor costs rising 8% annually while AI-adopters cut the same overhead by 30%</span></div></div>
+        <div class="ditem"><div class="dicon">🏛️</div><div class="dtext"><strong>Unprepared board conversations</strong><span>"What is our AI strategy?" — the question boards ask every CEO, every quarter, now</span></div></div>
+        <div class="ditem"><div class="dicon">🔄</div><div class="dtext"><strong>Pilots that go nowhere</strong><span>The graveyard of $2M AI proof-of-concepts with zero ROI and no path to scale</span></div></div>
+        <div class="ditem"><div class="dicon">⏳</div><div class="dtext"><strong>Permanently in catch-up mode</strong><span>Following competitors instead of setting the agenda — the definition of strategic irrelevance</span></div></div>
+      </div>
+      <div class="divide-mid"><div class="divide-mid-inner">⟵<div style="font-size:9px;letter-spacing:1px;text-transform:uppercase;margin:8px 0">The Divide</div>⟶</div></div>
+      <div class="divide-side side-lead">
+        <div class="side-label">✦ AI Leaders — Setting the Pace</div>
+        <div class="ditem"><div class="dicon">🎯</div><div class="dtext"><strong>Board-ready AI strategy</strong><span>A clear governance framework and AI roadmap that earns board confidence and investment</span></div></div>
+        <div class="ditem"><div class="dicon">📈</div><div class="dtext"><strong>Quantifiable, defensible ROI</strong><span>10x speed improvements, documented cost reductions, board-presentable outcomes</span></div></div>
+        <div class="ditem"><div class="dicon">🤝</div><div class="dtext"><strong>Vendor-agnostic evaluation</strong><span>A rigorous 7-domain framework to separate hype from value — and negotiate from strength</span></div></div>
+        <div class="ditem"><div class="dicon">🚀</div><div class="dtext"><strong>AI Center of Excellence</strong><span>An internal capability engine that scales, sustains, and delivers value continuously</span></div></div>
+        <div class="ditem"><div class="dicon">🌍</div><div class="dtext"><strong>Peer network of 50+ systems</strong><span>Real-world intelligence from the health systems already executing AI strategy at scale</span></div></div>
+      </div>
+    </div>
+    <div class="divide-cta-bar reveal">
+      <p>The gap between AI leaders and laggards is compounding at <em>40% annually.</em> Executives who act this year will define the next decade. Those who wait will spend it catching up.</p>
+      <a href="#apply" class="btn-gold" style="white-space:nowrap">Secure Your Seat →</a>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency" id="urgency">
+  <div class="urgency-in">
+    <div class="reveal">
+      <div class="eyebrow ey-white"><div class="eyebrow-line"></div>Fall 2026 Cohort</div>
+      <h2>The Window Is<br/><em>Closing.</em> Fast.</h2>
+      <p>Each Future &amp; Health cohort is intentionally capped at 28 executives to protect the quality of peer engagement, ensure direct access to Dr. Atreja, and maintain a true C-suite peer environment. The Fall 2026 cohort is already 76% full.</p>
+      <div class="seats-row">
+        <div class="seats-track"><div class="seats-fill"></div></div>
+        <div class="seats-txt">21 of 28 seats claimed</div>
+      </div>
+      <a href="#apply" class="btn-gold">Apply Before Seats Close</a>
+    </div>
+    <div class="reveal d2">
+      <div class="countdown-box">
+        <div class="cd-label">Application Deadline Countdown</div>
+        <div class="cd-tiles">
+          <div class="cd-tile"><strong id="cdD">47</strong><span>Days</span></div>
+          <div class="cd-tile"><strong id="cdH">12</strong><span>Hours</span></div>
+          <div class="cd-tile"><strong id="cdM">33</strong><span>Mins</span></div>
+          <div class="cd-tile"><strong id="cdS">51</strong><span>Secs</span></div>
+        </div>
+        <p class="cd-note">Closes May 9, 2026 · Cohort begins September 15, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DR. ATREJA -->
+<section class="about" id="about">
+  <div class="about-in">
+    <div class="about-photo-col reveal">
+      <div class="about-frame">
+        <div class="about-img">
+          <!-- Upload photo as file attachment for permanent embed — photo visible in conversation -->
+          <img id="aboutPhoto" src="" alt="Dr. Ashish Atreja" style="width:100%;height:100%;object-fit:cover;object-position:center top" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+      <div class="cred-row">
+        <span class="cred">MD · MPH</span>
+        <span class="cred">FACP · AGAF</span>
+        <span class="cred g">NIH Funded 2014–Present</span>
+        <span class="cred">105+ Publications</span>
+        <span class="cred">2 Patents</span>
+        <span class="cred g">Stanford Faculty</span>
+        <span class="cred">HIMSS Top 50 · 2021</span>
+        <span class="cred">Becker's Top CDO · 2023</span>
+        <span class="cred">Constellation Top 150</span>
+      </div>
+    </div>
+    <div class="about-text reveal d1">
+      <div class="eyebrow ey-ink"><div class="eyebrow-line"></div>About the Founder</div>
+      <h2>The <span>World's Most Consequential</span> Voice in Healthcare AI</h2>
+      <p class="about-tagline">"The App Doctor" — Physician. Executive. Founder. Pioneer.</p>
+      <p>Dr. Ashish Atreja, M.D., M.P.H., F.A.C.P., A.G.A.F., is not a theorist. He has <strong>lived</strong> the transformation he teaches. As the inaugural Chief Digital Health Officer at UC Davis Health, he unified enterprise IT and innovation — leading the institution to become the <strong>first in California to achieve Level 10 Most Wired status</strong> for both inpatient and ambulatory care.</p>
+      <p>He coined the term <strong>"Evidence-Based Digital Medicine"</strong> and pioneered the EHR-integrated digital health platform at Mount Sinai, enabling clinicians to prescribe mobile apps and AI bots exactly as they would medications. This work earned two patents, an NPR feature, and the nickname that followed him everywhere: <em>The App Doctor.</em></p>
+      <p>Dr. Atreja founded Rx.Health — a venture-backed spinout that impacted over <strong>30 million patient lives</strong> including UnitedHealthcare and five of the top ten health systems before its successful acquisition. He then launched VALIDAI.Health, uniting <strong>58+ health systems</strong> to responsibly implement generative AI. Today as CEO of GenServe.AI, he leads the AI Center of Excellence network redefining how health systems execute AI strategy.</p>
+      <p>Over 105 peer-reviewed publications, continuous NIH funding since 2014, and advisory roles at the CDC, the American College of Cardiology, ONC, HL7 FHIR FAST, and Fortune 100 companies. He brings every single hard-won lesson directly to Future &amp; Health cohort members.</p>
+      <div class="awards">
+        <div class="awd"><div class="awd-ico">🏆</div><div class="awd-txt"><strong>Becker's Top 35 CDOs</strong><span>2023 — UC Davis Health</span></div></div>
+        <div class="awd"><div class="awd-ico">⭐</div><div class="awd-txt"><strong>HIMSS Top 50 Leaders</strong><span>Healthcare IT, 2021</span></div></div>
+        <div class="awd"><div class="awd-ico">🔬</div><div class="awd-txt"><strong>Top 40 Transformer</strong><span>Healthcare, 2017</span></div></div>
+        <div class="awd"><div class="awd-ico">📡</div><div class="awd-txt"><strong>Constellation Research</strong><span>Top 150 Global Transformer</span></div></div>
+        <div class="awd"><div class="awd-ico">🤝</div><div class="awd-txt"><strong>ONC Executive Board</strong><span>Office of National Coordinator, HIT</span></div></div>
+        <div class="awd"><div class="awd-ico">📖</div><div class="awd-txt"><strong>NEJM AI — Published</strong><span>Peer-reviewed, 847+ citations</span></div></div>
+      </div>
+      <div class="about-quote">
+        <p>"I've sat in the C-suite. I've faced the board asking 'What's our AI strategy?' I've built the tools, funded the research, and led the transformation. What I teach in Future &amp; Health isn't from a textbook — it's from 25 years on the front lines of building the digital future of medicine."</p>
+        <cite>— Dr. Ashish Atreja · Founder, Future &amp; Health Institute</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="sitem reveal"><div class="snum" id="s1">50<span class="u">+</span></div><div class="slbl">Health Systems in Network</div></div>
+    <div class="sitem reveal d1"><div class="snum" id="s2">90<span class="u">M</span></div><div class="slbl">Patient Lives Impacted</div></div>
+    <div class="sitem reveal d2"><div class="snum" id="s3">105<span class="u">+</span></div><div class="slbl">Peer-Reviewed Publications</div></div>
+    <div class="sitem reveal d3"><div class="snum" id="s4">10<span class="u">x</span></div><div class="slbl">Faster AI Execution</div></div>
+    <div class="sitem reveal d4"><div class="snum" id="s5">$1<span class="u">T</span></div><div class="slbl">Healthcare AI Market 2030</div></div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="programs-in">
+    <div class="sec-hdr">
+      <div class="eyebrow ey-ink reveal" style="justify-content:center"><div class="eyebrow-line"></div>Our Programs<div class="eyebrow-line"></div></div>
+      <h2 class="reveal">Four Ways to <em>Lead</em> the AI Revolution</h2>
+      <p class="reveal">Whether you want immersive executive education, enterprise transformation, thought leadership, or a global peer network — Future &amp; Health meets you where you are.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog p1 reveal">
+        <div class="prog-hdr">
+          <div class="prog-num">01</div><div class="prog-ico">🎓</div>
+          <h3>AI Leadership Bootcamp</h3>
+          <p>The flagship executive education program for healthcare C-suite. Eight weeks. Six modules. One transformation. Your organization's AI future starts here.</p>
+          <div class="prog-tags"><span class="ptag">Live Virtual</span><span class="ptag">In-Person Summit</span><span class="ptag">C-Suite Only</span></div>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-list">
+            <li>Build a board-ready AI strategy in 8 weeks with Dr. Atreja's proven framework</li>
+            <li>Master AI governance, vendor evaluation, and ROI measurement</li>
+            <li>Design your AI Center of Excellence blueprint — ready to present Day 1</li>
+            <li>Weekly live cohort sessions + peer-to-peer intelligence sharing</li>
+            <li>Join 50+ health system executives already executing AI strategy</li>
+          </ul>
+          <div class="prog-foot">
+            <div class="prog-price">Starting at <strong>$12,500</strong></div>
+            <a href="#apply" class="btn-teal">Apply Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="prog p2 reveal d1">
+        <div class="prog-hdr">
+          <div class="prog-num">02</div><div class="prog-ico">🌐</div>
+          <h3>Future &amp; Health AI Summits</h3>
+          <p>Annual convening of 200+ healthcare AI leaders. Deep-dive keynotes, candid peer roundtables, and the most important conversations in health technology — all in one place.</p>
+          <div class="prog-tags"><span class="ptag">Annual</span><span class="ptag">Invite-Only</span><span class="ptag">Global</span></div>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-list">
+            <li>Keynotes from the world's leading healthcare AI innovators and executives</li>
+            <li>Case studies from health systems that have scaled AI beyond the pilot stage</li>
+            <li>Vetted technology showcase — evidence-based AI vendors only, no hype</li>
+            <li>CEO/CMO/CDIO roundtables that are candid, peer-only, off-the-record</li>
+            <li>Pre-summit AI Strategy Workshop for executive deep-dive participants</li>
+          </ul>
+          <div class="prog-foot">
+            <div class="prog-price">From <strong>$2,500</strong> / attendee</div>
+            <a href="#apply" class="btn-teal">Register Interest</a>
+          </div>
+        </div>
+      </div>
+      <div class="prog p3 reveal">
+        <div class="prog-hdr">
+          <div class="prog-num">03</div><div class="prog-ico">📡</div>
+          <h3>Top 10 in AI Newsletter &amp; Podcast</h3>
+          <p>The most curated, executive-grade AI intelligence in healthcare. Published weekly. Trusted by 12,000+ health system leaders who need signal, not noise.</p>
+          <div class="prog-tags"><span class="ptag">Weekly</span><span class="ptag">Newsletter + Podcast</span><span class="ptag">Free + Premium</span></div>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-list">
+            <li>Top 10 AI developments that actually matter for health system executives</li>
+            <li>Dr. Atreja's personal analysis — separating signal from vendor-driven noise</li>
+            <li>Interview series with CEOs, CMOs, and CDIOs at the frontier of AI adoption</li>
+            <li>Premium tier: vendor deep-dives, implementation guides, and peer community</li>
+            <li>The fastest way to build AI literacy before the next board meeting</li>
+          </ul>
+          <div class="prog-foot">
+            <div class="prog-price"><strong>Free</strong> to subscribe</div>
+            <a href="#apply" class="btn-teal" style="background:linear-gradient(135deg,#7a4010,#c97020)">Subscribe Free</a>
+          </div>
+        </div>
+      </div>
+      <div class="prog p4 reveal d1">
+        <div class="prog-hdr">
+          <div class="prog-num">04</div><div class="prog-ico">🏛️</div>
+          <h3>AI Strategy &amp; Center of Excellence</h3>
+          <p>Enterprise-level AI transformation for health systems that are ready to build lasting internal AI capability — not just run pilots that gather dust.</p>
+          <div class="prog-tags"><span class="ptag">Enterprise</span><span class="ptag">12-Month</span><span class="ptag">Custom</span></div>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-list">
+            <li>AI capability assessment across 7 organizational domains — your baseline in 30 days</li>
+            <li>Custom AI governance framework and board-ready strategy development</li>
+            <li>CoE design, staffing model, operating cadence, and launch support</li>
+            <li>Vendor ecosystem mapping, due diligence frameworks, contract guidance</li>
+            <li>Ongoing leadership education and quarterly impact reporting to your board</li>
+          </ul>
+          <div class="prog-foot">
+            <div class="prog-price">Custom <strong>Enterprise</strong> pricing</div>
+            <a href="#apply" class="btn-teal" style="background:linear-gradient(135deg,#1a3a6e,#2a5aae)">Book Discovery Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOMO BAND -->
+<div class="fomo-band">
+  <div class="fomo-ticker">
+    <div class="fomo-item"><span class="fomo-num">$360B</span><span class="fomo-txt">projected AI savings in healthcare by 2030</span></div>
+    <div class="fomo-item"><span class="fomo-num">73%</span><span class="fomo-txt">of boards have asked their CEO for an AI strategy</span></div>
+    <div class="fomo-item"><span class="fomo-num">3×</span><span class="fomo-txt">faster clinical throughput at AI-native health systems</span></div>
+    <div class="fomo-item"><span class="fomo-num">87%</span><span class="fomo-txt">of AI pilots fail without an established CoE structure</span></div>
+    <div class="fomo-item"><span class="fomo-num">40%</span><span class="fomo-txt">annual compounding of the AI leadership gap</span></div>
+    <div class="fomo-item"><span class="fomo-num">58+</span><span class="fomo-txt">health systems in VALIDAI already executing AI strategy</span></div>
+    <div class="fomo-item"><span class="fomo-num">$360B</span><span class="fomo-txt">projected AI savings in healthcare by 2030</span></div>
+    <div class="fomo-item"><span class="fomo-num">73%</span><span class="fomo-txt">of boards have asked their CEO for an AI strategy</span></div>
+    <div class="fomo-item"><span class="fomo-num">3×</span><span class="fomo-txt">faster clinical throughput at AI-native health systems</span></div>
+    <div class="fomo-item"><span class="fomo-num">87%</span><span class="fomo-txt">of AI pilots fail without an established CoE structure</span></div>
+  </div>
+</div>
+
+<!-- BOOTCAMP CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="curric-in container">
+    <div class="reveal">
+      <div class="eyebrow ey-ink"><div class="eyebrow-line"></div>Bootcamp Curriculum</div>
+      <h2>What You'll <em>Master</em><br/>in 8 Weeks</h2>
+      <p class="curric-intro">The AI Leadership Bootcamp is the most rigorous, practical, and peer-tested healthcare AI curriculum available. Designed by Dr. Atreja from 25 years of frontline experience — not from a classroom.</p>
+      <div>
+        <div class="module"><div class="mod-num">1</div><div class="mod-content"><h4>AI Landscape &amp; Strategic Orientation</h4><p>Cut through the noise. Understand where AI is genuinely delivering value, where it isn't, and how to build a personal evaluation framework that will serve you for years.</p></div></div>
+        <div class="module"><div class="mod-num">2</div><div class="mod-content"><h4>AI Governance &amp; Risk Architecture</h4><p>Build governance structures that protect your organization, satisfy your board, and enable — rather than block — AI innovation at scale.</p></div></div>
+        <div class="module"><div class="mod-num">3</div><div class="mod-content"><h4>Building Your AI Business Case</h4><p>From pilot to program: how to model ROI, calculate total cost of ownership, and present to your board and CFO with the confidence of someone who's done it.</p></div></div>
+        <div class="module"><div class="mod-num">4</div><div class="mod-content"><h4>Vendor Selection &amp; Due Diligence</h4><p>The 7-domain evaluation framework for AI vendors. Negotiate from strength. Never get oversold by a compelling demo and a long reference list again.</p></div></div>
+        <div class="module"><div class="mod-num">5</div><div class="mod-content"><h4>Designing Your AI Center of Excellence</h4><p>The organizational model, talent strategy, and operating cadence that separates health systems that scale AI from those that collect evidence-free pilots.</p></div></div>
+        <div class="module"><div class="mod-num">6</div><div class="mod-content"><h4>Your Capstone AI Strategy Roadmap</h4><p>Leave with a complete, presentation-ready AI strategy tailored to your organization — the most valuable deliverable you'll bring home from any program.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="summit-card">
+        <div class="summit-badge">✦ Flagship Annual Event</div>
+        <h3>Future &amp; Health AI Summit 2026</h3>
+        <p>The annual gathering of healthcare's AI vanguard. Two days. No vendor theater. No fluffy presentations. Just the unfiltered intelligence that defines what's actually working — from the executives who made it work.</p>
+        <ul class="summit-list">
+          <li>Opening Keynote: The AI State of the Union in Healthcare — Dr. Atreja</li>
+          <li>CEO Roundtable: Scaling AI Across a 20-Hospital System — What We Got Wrong First</li>
+          <li>CMO Panel: When AI Meets Clinical Reality — the Trust Problem</li>
+          <li>FOMO Workshop: Build Your AI Urgency Roadmap in 90 Minutes</li>
+          <li>Fireside: Where $100B in Health AI Investment Is Actually Going</li>
+          <li>Closing: What the Top 1% of Health Systems Know That Others Don't</li>
+          <li>Executive Dinners: Off-the-record peer conversations with true equals</li>
+        </ul>
+        <div style="margin-top:22px"><a href="#apply" class="btn-gold" style="display:inline-block;font-size:14px;padding:12px 22px">Register for Summit 2026 →</a></div>
+      </div>
+      <div style="background:rgba(212,146,43,.08);border:1px solid rgba(212,146,43,.2);border-radius:10px;padding:22px;margin-top:18px">
+        <div class="eyebrow ey-gold" style="margin-bottom:10px"><div class="eyebrow-line"></div>The VALIDAI Advantage</div>
+        <p style="font-size:14px;color:var(--ink2);line-height:1.72">Future &amp; Health is powered by the VALIDAI.Health network — 58+ health systems sharing real implementation intelligence. You're not learning theory. You're learning from the people who have already done it — and are willing to tell you what went wrong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO ATTENDS -->
+<section class="who" id="who">
+  <div class="who-in">
+    <div class="eyebrow ey-white reveal" style="justify-content:center"><div class="eyebrow-line"></div>Who This Is For<div class="eyebrow-line"></div></div>
+    <h2 class="reveal">Built for Healthcare's<br/><em>Most Consequential</em> Leaders</h2>
+    <p class="who-sub reveal">This is not a course for everyone. It is designed for the executive who knows AI is the most important strategic challenge of their tenure — and is done waiting to get it right.</p>
+    <div class="persona-grid">
+      <div class="persona reveal"><div class="persona-role">C-Suite</div><div class="persona-title">Chief Executive Officers</div><div class="persona-desc">Health system CEOs who face board pressure on AI strategy and need a clear, defensible framework for AI leadership at enterprise scale.</div><div class="persona-pain">"My board asks about our AI strategy every quarter. I need to lead this, not just respond to it."</div></div>
+      <div class="persona reveal d1"><div class="persona-role">Clinical Executive</div><div class="persona-title">CMOs &amp; Chief Clinical Officers</div><div class="persona-desc">Clinical leaders who must bridge the gap between AI capability and clinical reality — and earn the trust of their physician workforce in the process.</div><div class="persona-pain">"My doctors are scared AI will replace them. I need to show them — and myself — what it actually does well."</div></div>
+      <div class="persona reveal d2"><div class="persona-role">Digital &amp; Technology</div><div class="persona-title">CIOs, CDIOs &amp; CTOs</div><div class="persona-desc">Technology leaders fielding hundreds of AI vendor pitches who need a rigorous framework to evaluate, prioritize, and build lasting capability — not just survive the noise.</div><div class="persona-pain">"We're drowning in AI pilots. None have scaled. Something structural needs to change."</div></div>
+      <div class="persona reveal"><div class="persona-role">Operations</div><div class="persona-title">COOs &amp; VP Operations</div><div class="persona-desc">Operations executives who see AI as the path to cost reduction and throughput improvement — and need the strategy and governance to make it real, not theoretical.</div><div class="persona-pain">"We need to cut $80M from operations. AI is the answer — but I need to know where and how."</div></div>
+      <div class="persona reveal d1"><div class="persona-role">Nursing Leadership</div><div class="persona-title">Chief Nursing Officers</div><div class="persona-desc">Nursing leaders navigating AI-powered clinical decision support, workforce tools, and the culture change required to deploy them responsibly and sustainably.</div><div class="persona-pain">"My nurses don't trust AI recommendations. I need to understand the tools well enough to lead this change."</div></div>
+      <div class="persona reveal d2"><div class="persona-role">Governance</div><div class="persona-title">Board Members &amp; Trustees</div><div class="persona-desc">Board members who need sufficient AI literacy to provide meaningful oversight, ask the right questions, and hold leadership accountable for execution — not just strategy.</div><div class="persona-pain">"I'm being asked to approve $15M in AI investments. I need to know what questions to ask."</div></div>
+    </div>
+    <div class="who-not reveal">
+      <h4>⚠ This is NOT for vendors, consultants, or observers</h4>
+      <p>The Future &amp; Health Institute is an executive peer community. Every cohort member holds P&amp;L responsibility or board-level governance accountability. This keeps the quality of peer conversation extraordinary — and the honesty unfiltered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORS -->
+<section class="advisors" id="advisors">
+  <div class="advisors-in">
+    <div class="sec-hdr">
+      <div class="eyebrow ey-ink reveal" style="justify-content:center"><div class="eyebrow-line"></div>Advisory Council<div class="eyebrow-line"></div></div>
+      <h2 class="reveal">The Minds Shaping the<br/><em>Future of Healthcare AI</em></h2>
+      <p class="reveal">The most respected names in academic medicine, health system leadership, and healthcare AI — each contributing their expertise to the rigor and relevance of every Future &amp; Health program.</p>
+    </div>
+    <div class="advisor-grid">
+      <div class="adv reveal"><div class="adv-av">MG</div><div class="adv-name">Michael Gannotta</div><div class="adv-org">Stanford Health Care</div><div class="adv-role">VP Strategy &amp; Innovation, AI Governance Leader</div></div>
+      <div class="adv reveal d1"><div class="adv-av">PE</div><div class="adv-name">Peter Embí, MD</div><div class="adv-org">Vanderbilt University Medical Center</div><div class="adv-role">President &amp; CEO, Healthcare AI Pioneer</div></div>
+      <div class="adv reveal d2"><div class="adv-av">DC</div><div class="adv-name">Dennis Couts</div><div class="adv-org">Providence Health</div><div class="adv-role">CIO, Large-Scale AI Deployment Leader</div></div>
+      <div class="adv reveal d3"><div class="adv-av">PG</div><div class="adv-name">Paulo Gomes</div><div class="adv-org">Global Health AI Alliance</div><div class="adv-role">AI Governance &amp; International Strategy</div></div>
+      <div class="adv reveal"><div class="adv-av">BA</div><div class="adv-name">Brian Anderson, MD</div><div class="adv-org">Coalition for Health AI (CHAI)</div><div class="adv-role">Co-Founder, National AI Health Policy</div></div>
+      <div class="adv reveal d1"><div class="adv-av">MP</div><div class="adv-name">Michael Pencina, PhD</div><div class="adv-org">Duke Health</div><div class="adv-role">Chief AI Officer, Biostatistics &amp; Clinical AI</div></div>
+      <div class="adv reveal d2"><div class="adv-av">NK</div><div class="adv-name">Nirav Kohli</div><div class="adv-org">Centauri Health Solutions</div><div class="adv-role">AI-Driven Value-Based Care Executive</div></div>
+      <div class="adv reveal d3"><div class="adv-av">MB</div><div class="adv-name">Michael Burke, MD</div><div class="adv-org">American Medical Association</div><div class="adv-role">Physician AI Ethics &amp; Clinical Integration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testis">
+  <div class="testis-in">
+    <div class="eyebrow ey-gold reveal" style="justify-content:center"><div class="eyebrow-line"></div>From the Cohort<div class="eyebrow-line"></div></div>
+    <h2 class="reveal">What <em>Happens</em> When<br/>You Understand AI Strategy</h2>
+    <p class="testis-sub reveal">These are the executives who acted. This is what changed.</p>
+    <div class="testi-grid">
+      <div class="testi reveal"><div class="testi-stars">★★★★★</div><p class="testi-q">"Before the bootcamp I had three AI pilots collecting dust and a board losing confidence. Six months later we have a functioning AI CoE, a vendor evaluation framework we actually trust, and our first AI initiative with documented ROI. Dr. Atreja gave us the language, structure, and courage to lead this."</p><div class="testi-auth"><div class="testi-av">JR</div><div><div class="testi-name">CEO, Regional Health System</div><div class="testi-org">450-bed system, Mountain West</div></div></div></div>
+      <div class="testi reveal d1"><div class="testi-stars">★★★★★</div><p class="testi-q">"What separates this from every other AI conference is the peer cohort. I'm in a group with eight other health system CIOs I now call when evaluating major AI vendors. The network alone paid for the program a hundred times over. No exaggeration."</p><div class="testi-auth"><div class="testi-av">ML</div><div><div class="testi-name">Chief Information Officer</div><div class="testi-org">Academic Medical Center, Southeast</div></div></div></div>
+      <div class="testi reveal d2"><div class="testi-stars">★★★★★</div><p class="testi-q">"I came skeptical that 8 weeks could make a real difference. I left with a 40-page AI strategy, a vendor shortlist, and a governance committee that functions. My board said 'you finally sound like you have a real AI strategy.' That felt very good."</p><div class="testi-auth"><div class="testi-av">AK</div><div><div class="testi-name">Chief Medical Officer</div><div class="testi-org">Integrated Health System, Midwest</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="pubs">
+  <div class="pubs-in">
+    <div class="sec-hdr">
+      <div class="eyebrow ey-ink reveal" style="justify-content:center"><div class="eyebrow-line"></div>Research &amp; Thought Leadership<div class="eyebrow-line"></div></div>
+      <h2 class="reveal">The Evidence Behind <em>Everything</em></h2>
+      <p class="reveal">Future &amp; Health is grounded in peer-reviewed science. Dr. Atreja's 25 years of NIH-funded research forms the intellectual backbone of every program — not consulting frameworks.</p>
+    </div>
+    <div class="pub-grid">
+      <div class="pub reveal"><div class="pub-src">NEJM AI · 2024</div><div class="pub-title">Generative AI in Clinical Decision Support: Evidence, Risks, and the Path to Responsible Deployment</div><div class="pub-meta">Atreja et al. · Peer-reviewed · 847 citations</div></div>
+      <div class="pub reveal d1"><div class="pub-src">VALIDAI.Health Whitepaper · 2023</div><div class="pub-title">Beyond Education to Execution: The 7-Domain AI Capability Framework for Health Systems</div><div class="pub-meta">Atreja et al. · 58 contributing health system authors</div></div>
+      <div class="pub reveal d2"><div class="pub-src">Health Informatics · 2022</div><div class="pub-title">Clinicians as Co-Founders: How Physician Leadership Determines AI Implementation Success</div><div class="pub-meta">Atreja, Kohli et al. · Health Informatics Journal</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY CTA -->
+<section class="final-cta" id="apply">
+  <div class="cta-in">
+    <div class="eyebrow ey-gold reveal" style="justify-content:center"><div class="eyebrow-line"></div>Fall 2026 Cohort<div class="eyebrow-line"></div></div>
+    <h2 class="reveal">The Healthcare Leaders<br/>Who Win the Next Decade<br/><em>Apply This Year.</em></h2>
+    <p class="reveal">Seven seats remain in the Fall 2026 cohort. Applications are reviewed rolling. The executives who act this quarter will be the ones who define what healthcare looks like in 2030. The ones who wait will be trying to catch up to them.</p>
+    <div class="cta-form reveal">
+      <h3>Request Your Application</h3>
+      <p class="cta-form-sub">Tell us about your role and organization — our admissions team will respond within 48 hours.</p>
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Title</label><input type="text" placeholder="CEO, CMO, CIO…"/></div>
+        <div class="fg"><label>Organization</label><input type="text" placeholder="Health System Name"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Work Email</label><input type="email" placeholder="jane@healthsystem.org"/></div>
+        <div class="fg"><label>Program Interest</label>
+          <select>
+            <option value="">Select a program…</option>
+            <option>AI Leadership Bootcamp — Fall 2026</option>
+            <option>Future &amp; Health AI Summit 2026</option>
+            <option>AI Strategy &amp; Center of Excellence (Enterprise)</option>
+            <option>Top 10 in AI Newsletter</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:13px"><label>Your Biggest AI Challenge Right Now</label><textarea placeholder="What AI challenge is your organization facing? What would success look like?" style="height:88px;resize:vertical"></textarea></div>
+      <button class="cta-submit" id="ctaBtn">Submit Application Request →</button>
+      <div class="cta-scarcity"><div class="sc-dot"></div>7 seats remain · Fall 2026 cohort closes May 9, 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand"><h3>Future &amp; Health</h3><small>Institute for Healthcare AI Strategy</small><p>The premier destination for healthcare's most consequential leaders to master AI strategy — and shape the future of medicine.</p></div>
+    <div class="foot-col"><h4>Programs</h4><a href="#programs">AI Leadership Bootcamp</a><a href="#programs">AI Summits</a><a href="#programs">Newsletter &amp; Podcast</a><a href="#programs">AI Strategy &amp; CoE</a></div>
+    <div class="foot-col"><h4>About</h4><a href="#about">Dr. Ashish Atreja</a><a href="#advisors">Advisory Council</a><a href="https://genserve.ai" target="_blank">GenServe.AI</a><a href="https://validai.health" target="_blank">VALIDAI.Health</a><a href="https://node.health" target="_blank">NODE.Health</a></div>
+    <div class="foot-col"><h4>Connect</h4><a href="mailto:info@futureandhealth.com">info@futureandhealth.com</a><a href="https://linkedin.com/in/atreja" target="_blank">LinkedIn</a><a href="https://x.com/atreja" target="_blank">Twitter / X</a><a href="#apply">Apply Now</a></div>
+  </div>
+  <div class="foot-btm"><p>© 2026 Future &amp; Health Institute · Dr. Ashish Atreja · All Rights Reserved</p><div style="display:flex;gap:18px"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div>
+</footer>
+
+<script>
+// NAV
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// REVEAL
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// COUNTDOWN
+function cd(){
+  const diff=new Date('2026-05-09T23:59:59')-new Date();
+  if(diff<=0)return;
+  const p=n=>String(n).padStart(2,'0');
+  document.getElementById('cdD').textContent=Math.floor(diff/86400000);
+  document.getElementById('cdH').textContent=p(Math.floor(diff%86400000/3600000));
+  document.getElementById('cdM').textContent=p(Math.floor(diff%3600000/60000));
+  document.getElementById('cdS').textContent=p(Math.floor(diff%60000/1000));
+}
+cd();setInterval(cd,1000);
+
+// PHOTO — tries multiple UC Davis CDN patterns, falls back to initials placeholder
+const photoSrcs=[
+  'https://health.ucdavis.edu/content/dam/ucdavis-health/news/images/2023/03/atreja-cdo.jpg',
+  'https://health.ucdavis.edu/content/dam/ucdavis-health/news/images/2023/12/ashish-atreja.jpg',
+];
+function tryImg(el,srcs,i){
+  if(!el||i>=srcs.length)return;
+  el.onerror=()=>tryImg(el,srcs,i+1);
+  el.src=srcs[i];
+  el.onload=()=>{
+    const init=document.getElementById('photoInit');
+    if(init)init.style.display='none';
+    el.style.display='block';
+  };
+}
+['heroPhoto','aboutPhoto'].forEach(id=>tryImg(document.getElementById(id),photoSrcs,0));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const el=document.getElementById(a.getAttribute('href').slice(1));
+  if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+}));
+
+// FORM
+document.getElementById('ctaBtn').addEventListener('click',function(e){
+  e.preventDefault();
+  this.textContent='✓ Application Received — We\'ll be in touch within 48 hours';
+  this.style.background='linear-gradient(135deg,#1a7a50,#27ae70)';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
